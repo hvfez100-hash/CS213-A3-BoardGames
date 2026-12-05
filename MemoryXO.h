@@ -1,19 +1,48 @@
 #pragma once
 
-#include "XO_Game.h"
+#include "BoardGame_Framework.h" // Your bgf header
+#include <array>
+#include <memory>
+#include <optional>
+#include <string>
+#include <vector>
 
-// Memory Tic-Tac-Toe: same rules as X-O, but placed markers are hidden on screen.
-// The real board (X / O) is untouched, so win/draw checks, AI and clone() all keep working.
-class MemoryXOBoard : public XOBoard
-{
+class MemoryBoard : public bgf::Board<char> {
+private:
+    static constexpr char BLANK = ' ';
+
 public:
-    std::vector<std::vector<char>> get_display_matrix() const override
-    {
-        auto shown = board; // copy of the real board
-        for (auto &row : shown)
-            for (char &cell : row)
-                if (cell != ' ')
-                    cell = '*'; // hide whoever's marker it is
-        return shown;
-    }
+    MemoryBoard();
+
+    bool update_board(const bgf::Move<char>& move) override;
+    bool undo_move(const bgf::Move<char>& move) override;
+    bool is_win(const bgf::Player<char>& player) const override;
+    bool is_draw(const bgf::Player<char>& player) const override;
+
+    std::unique_ptr<bgf::Board<char>> clone() const override;
+    std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+    std::vector<std::vector<char>> get_display_matrix() const override;
+      
+    
+
+   
+};
+
+class MemoryMinimaxPlayer : public bgf::Player<char> {
+private:
+    char opponent_symbol() const;
+    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
+
+public:
+    MemoryMinimaxPlayer(std::string name, char symbol);
+
+    std::optional<bgf::Move<char>> choose_move() override;
+};
+
+class MemoryConsoleUI : public bgf::ConsoleUI<char> {
+public:
+    MemoryConsoleUI();
+
+    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
+    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
 };
