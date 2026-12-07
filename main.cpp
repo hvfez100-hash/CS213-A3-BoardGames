@@ -3,6 +3,7 @@
 #include "Numerical_Game.h"
 #include <iostream>
 
+// Memory XO set-up function
 void play_memory_xo()
 {
     auto ui = std::make_shared<MemoryConsoleUI>();
@@ -13,6 +14,7 @@ void play_memory_xo()
     game.run();
 }
 
+// Numerical XO set-up function
 void play_numerical_game()
 {
     auto ui = std::make_shared<NumericalConsoleUI>();
@@ -27,6 +29,7 @@ int main()
 {
     while (true)
     {
+        // Menu visualization
         std::cout << "\n==============================\n"
                   << "   FCAI Board Games Menu\n"
                   << "==============================\n"
