@@ -41,6 +41,8 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move)
     odd_turn = !odd_turn;
     return true;
 }
+
+// Checks the different win condition where it is different from the traditional xo
 bool NumericalBoard::is_win(const bgf::Player<int>& player) const
 {
 
