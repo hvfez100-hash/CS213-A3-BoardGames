@@ -3,9 +3,8 @@
 #include <iostream>
 #include <limits>
 #include <utility>
-#include <optional>
 
-// ===================== MemoryBoard ====================
+// ==================== MemoryBoard ====================
 
 MemoryBoard::MemoryBoard()
     : bgf::Board<char>(3, 3, BLANK)
@@ -108,8 +107,8 @@ std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const
         {
             if (display[i][j] != BLANK)
             {
-                display[i][j] = BLANK;
-                // display[i][j] = '*'; // Hide the symbol for display purposes
+                // display[i][j] = BLANK;
+                display[i][j] = '*'; // Hide the symbol for display purposes
             }
         }
     }
@@ -117,7 +116,7 @@ std::vector<std::vector<char>> MemoryBoard::get_display_matrix() const
 }
 
 // ==================== MemoryMinimaxPlayer ====================
-
+/*
 MemoryMinimaxPlayer::MemoryMinimaxPlayer(std::string name, char symbol)
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI)
 {
@@ -199,6 +198,7 @@ std::optional<bgf::Move<char>> MemoryMinimaxPlayer::choose_move()
 
     return best_move;
 }
+*/
 
 // ==================== MemoryConsoleUI ====================
 
@@ -223,7 +223,8 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> MemoryConsoleUI::setup_players
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         case bgf::PlayerType::AI:
-            return std::make_shared<MemoryMinimaxPlayer>(name, symbol);
+            // return std::make_shared<MemoryMinimaxPlayer>(name, symbol); // Instead of using the MemoryMinimaxPlayer, we can use a RandomPlayer for now.
+            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
