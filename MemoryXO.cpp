@@ -5,7 +5,7 @@
 #include <utility>
 #include <optional>
 
-// ==================== MemoryBoard ====================
+// ===================== MemoryBoard ====================
 
 MemoryBoard::MemoryBoard()
     : bgf::Board<char>(3, 3, BLANK)
