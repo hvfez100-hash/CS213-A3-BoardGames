@@ -10,7 +10,7 @@
 // ==================== FourByFourBoard ====================
 
 // Starting layout: X and O alternate on the top row and on the bottom row,
-// and the two middle rows are empty.
+// and the two middle rows are empty
 FourByFourBoard::FourByFourBoard()
     : bgf::Board<char>(4, 4, BLANK)
 {
@@ -25,8 +25,8 @@ FourByFourBoard::FourByFourBoard()
     board[3][3] = 'O';
 }
 
-// Moves one piece from its origin to the destination, but only if the move is legal.
-// If anything is wrong we return false and leave the board untouched.
+// Moves one piece from its origin to the destination, but only if the move is legal
+// If anything is wrong we return false and leave the board untouched
 bool FourByFourBoard::update_board(const bgf::Move<char> &move)
 {
     // In this game every move needs to say which piece is moving
@@ -116,7 +116,7 @@ std::unique_ptr<bgf::Board<char>> FourByFourBoard::clone() const
 }
 
 // Returns a vector of all the valid moves that can be made on the board by
-// checking for empty cells and returning them as moves.
+// checking for empty cells and returning them as moves
 std::vector<bgf::Move<char>> FourByFourBoard::get_valid_moves(char symbol) const
 {
     std::vector<bgf::Move<char>> moves;
@@ -160,9 +160,9 @@ char FourByFourMinimaxPlayer::opponent_symbol() const
     return (this->symbol == 'X') ? 'O' : 'X';
 }
 
-// Scores a position that isn't finished yet, from this player's point of view.
+// Scores a position that isn't finished yet, from this player's point of view
 // Checks all 24 lines of 3 cells: lines where I have pieces and the opponent has none
-// count for me, the reverse counts against me. Center cells get a small bonus.
+// count for me, the reverse counts against me. Center cells get a small bonus
 int FourByFourMinimaxPlayer::evaluate(const bgf::Board<char>& board) const
 {
     const char me = this->symbol;
@@ -210,7 +210,7 @@ int FourByFourMinimaxPlayer::evaluate(const bgf::Board<char>& board) const
 }
 
 // Minimax with alpha-beta pruning, limited to MAX_DEPTH moves ahead because
-// this game has no draw and could otherwise go on forever.
+// this game has no draw and could otherwise go on forever
 int FourByFourMinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, int alpha, int beta,
                                      bool is_maximizing,
                                      const bgf::Player<char>& self_probe,
@@ -259,7 +259,7 @@ int FourByFourMinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, int
 }
 
 // Tries every legal move, scores each with minimax, and picks randomly
-// among the best ones so the AI doesn't repeat the same shuffle every game.
+// among the best ones so the AI doesn't repeat the same shuffle every game
 std::optional<bgf::Move<char>> FourByFourMinimaxPlayer::choose_move()
 {
     const bgf::Board<char>* board = this->get_board_ptr();
@@ -299,14 +299,14 @@ std::optional<bgf::Move<char>> FourByFourMinimaxPlayer::choose_move()
 // ==================== FourByFourConsoleUI ====================
 
 // The FourByFourConsoleUI class provides a console-based user interface for the FourByFour game,
-// allowing players to set up their names and types, and to input their moves.
+// allowing players to set up their names and types, and to input their moves
 FourByFourConsoleUI::FourByFourConsoleUI()
     : bgf::ConsoleUI<char>(3)
 {
 }
 
 // The setup_players function prompts the user to set up two players,
-// allowing them to choose between human, random computer, or smart AI players.
+// allowing them to choose between human, random computer, or smart AI players
 std::array<std::shared_ptr<bgf::Player<char>>, 2> FourByFourConsoleUI::setup_players()
 {
     auto create_player = [this](const std::string &label, char symbol) -> std::shared_ptr<bgf::Player<char>>
@@ -332,7 +332,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> FourByFourConsoleUI::setup_pla
 }
 
 // The get_human_move function prompts the human player to input their move
-// and returns a Move object representing that move.
+// and returns a Move object representing that move
 std::optional<bgf::Move<char>> FourByFourConsoleUI::get_human_move(const bgf::Player<char> &player)
 {
     int from_x, from_y;
