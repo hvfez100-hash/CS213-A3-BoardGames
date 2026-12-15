@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+
 class DiamondBoard : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
@@ -35,6 +36,7 @@ public:
 
     std::optional<bgf::Move<char>> choose_move() override;
 };
+
 
 class DiamondConsoleUI : public bgf::ConsoleUI<char> {
 public:
