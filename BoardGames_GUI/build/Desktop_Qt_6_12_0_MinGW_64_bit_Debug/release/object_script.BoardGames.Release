@@ -1,0 +1,12 @@
+release/5x5Game.o
+release/Connect_Four.o
+release/Diamond.o
+release/FourByFour_Tic_Tac_Toe.o
+release/GuiMain.o
+release/infinity.o
+release/MemoryXO.o
+release/Misere.o
+release/Numerical_Game.o
+release/Pyramid.o
+release/SUS.o
+release/WordGame.o

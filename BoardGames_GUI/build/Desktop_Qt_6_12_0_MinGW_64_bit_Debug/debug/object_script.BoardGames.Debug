@@ -1,0 +1,12 @@
+debug/5x5Game.o
+debug/Connect_Four.o
+debug/Diamond.o
+debug/FourByFour_Tic_Tac_Toe.o
+debug/GuiMain.o
+debug/infinity.o
+debug/MemoryXO.o
+debug/Misere.o
+debug/Numerical_Game.o
+debug/Pyramid.o
+debug/SUS.o
+debug/WordGame.o
